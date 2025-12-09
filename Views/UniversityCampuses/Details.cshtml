@@ -1,0 +1,60 @@
+@model MVC2.Models.UniversityCampus
+
+@{
+    ViewBag.Title = "Campus Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>University Campus</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            Campus Name
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt>
+            Number of Students
+        </dt>
+        <dd>
+            @(Model.Students?.Count ?? 0) students
+        </dd>
+    </dl>
+</div>
+
+<!-- 添加学生列表 -->
+<div>
+    <h4>Students at this Campus</h4>
+    @if (Model.Students != null && Model.Students.Any())
+    {
+        <table class="table">
+            <tr>
+                <th>Student Name</th>
+                <th>Address</th>
+                <th></th>
+            </tr>
+            @foreach (var student in Model.Students)
+            {
+                <tr>
+                    <td>@student.Name</td>
+                    <td>@student.Address</td>
+                    <td>
+                        @Html.ActionLink("Details", "Details", "Students", new { id = student.ID }, null)
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+    else
+    {
+        <p>No students enrolled at this campus.</p>
+    }
+</div>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,69 @@
+@model MVC2.ViewModels.StudentIndexViewModel
+@using PagedList.Mvc
+
+@{
+    ViewBag.Title = "Students";
+}
+
+<h2>Students</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+
+@using (Html.BeginForm("Index", "Students", FormMethod.Get))
+{
+    <div class="form-horizontal">
+        <div class="form-group">
+            <label class="control-label col-md-2">Filter by Campus:</label>
+            <div class="col-md-3">
+                @Html.DropDownListFor(vm => vm.Campus, Model.CampusFilterItems, "All", new { @class = "form-control" })
+            </div>
+
+            <label class="control-label col-md-2">Sort By:</label>
+            <div class="col-md-3">
+                @Html.DropDownListFor(vm => vm.SortBy, new SelectList(Model.Sorts, "Value", "Key"), "Default", new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-2">
+                <input type="submit" value="Filter" class="btn btn-default" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Search:</label>
+            <div class="col-md-3">
+                @Html.TextBoxFor(vm => vm.Search, new { @class = "form-control", placeholder = "Search students..." })
+            </div>
+        </div>
+    </div>
+}
+
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.Students.First().Name)</th>
+        <th>@Html.DisplayNameFor(model => model.Students.First().Address)</th>
+        <th>@Html.DisplayNameFor(model => model.Students.First().Campus)</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model.Students)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+            <td>@Html.DisplayFor(modelItem => item.Address)</td>
+            <td>@Html.DisplayFor(modelItem => item.Campus.Name)</td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
+                @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.ID })
+            </td>
+        </tr>
+    }
+</table>
+
+<br />
+Page @(Model.Students.PageCount < Model.Students.PageNumber ? 0 : Model.Students.PageNumber) of @Model.Students.PageCount
+
+@Html.PagedListPager(Model.Students, page => Url.Action("Index",
+    new { page, search = Model.Search, campus = Model.Campus, sortBy = Model.SortBy }))

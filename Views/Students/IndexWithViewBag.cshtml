@@ -1,0 +1,84 @@
+﻿@model IEnumerable<MVC2.Models.Student>
+
+@{
+    ViewBag.Title = "Students (ViewBag Version)";
+}
+
+<h2>Students - ViewBag Filtering</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+
+    @using (Html.BeginForm("IndexWithViewBag", "Students", FormMethod.Get))
+    {
+        <div class="row">
+            <div class="col-md-4">
+                <label>Filter by campus:</label>
+                @Html.DropDownList("campus", ViewBag.CampusList as SelectList, "All", new { @class = "form-control", onchange = "this.form.submit();" })
+            </div>
+            <div class="col-md-6">
+                <label>Search students:</label>
+                <div class="input-group">
+                    @Html.TextBox("search", ViewBag.Search as string, new { @class = "form-control", @placeholder = "Search by name, address, or campus" })
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label>&nbsp;</label>
+                <div>
+                    @Html.ActionLink("Clear", "IndexWithViewBag", "Students", new { area = "" }, new { @class = "btn btn-secondary" })
+                </div>
+            </div>
+        </div>
+    }
+</p>
+
+<table class="table">
+    <tr>
+        <th>
+            Student Name
+        </th>
+        <th>
+            Address
+        </th>
+        <th>
+            Campus
+        </th>
+        <th></th>
+    </tr>
+
+    <!-- 修复这里：直接使用 Model 而不是 Model.Students -->
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Campus.Name)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
+                @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.ID })
+            </td>
+        </tr>
+    }
+</table>
+
+@if (!string.IsNullOrEmpty(ViewBag.Search as string))
+{
+    <div class="alert alert-info">
+        Found @Model.Count() students matching "<strong>@ViewBag.Search</strong>"
+        @if (!string.IsNullOrEmpty(ViewBag.CurrentCampus as string))
+        {
+            <span> in campus <strong>@ViewBag.CurrentCampus</strong></span>
+        }
+        | @Html.ActionLink("Clear search", "IndexWithViewBag", new { campus = ViewBag.CurrentCampus })
+    </div>
+}

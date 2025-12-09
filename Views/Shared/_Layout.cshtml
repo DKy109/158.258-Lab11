@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - 我的 ASP.NET 应用程序</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        .nav-students-group {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+
+        .nav-students-label {
+            color: rgba(255,255,255,.5);
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        .nav-students-link {
+            padding: 8px 12px !important;
+            border-left: 1px solid rgba(255,255,255,.1);
+        }
+
+        .navbar-nav .nav-link {
+            white-space: nowrap;
+            padding: 8px 12px;
+        }
+
+        /* 修改搜索表单为更紧凑的版本 */
+        .search-form-compact {
+            margin-right: 10px;
+        }
+
+            .search-form-compact .input-group {
+                flex-wrap: nowrap;
+            }
+
+            .search-form-compact .form-control {
+                min-width: 120px;
+                max-width: 180px;
+            }
+
+        .login-register-nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        /* 调整导航栏的整体布局 */
+        .navbar-collapse {
+            justify-content: space-between;
+        }
+
+        /* 主菜单项容器 */
+        .navbar-nav.me-auto {
+            flex-wrap: wrap;
+        }
+
+        /* 右侧容器 */
+        .navbar-nav.ms-auto {
+            display: flex;
+            align-items: center;
+        }
+
+        /* 中等到大屏幕的调整 - 注意这里用两个@@来转义 */
+        @@media (min-width: 992px) {
+            .navbar-nav.me-auto {
+                max-width: 60%;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+
+            .search-form-compact {
+                min-width: auto;
+                margin-right: 15px;
+            }
+
+                .search-form-compact .form-control {
+                    width: 180px;
+                }
+        }
+
+        /* 小屏幕调整 - 注意这里用两个@@来转义 */
+        @@media (max-width: 991.98px) {
+            .navbar-collapse {
+                padding-top: 10px;
+            }
+
+            .nav-students-group {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+
+            .nav-students-label {
+                padding: 8px 0;
+                font-size: 14px;
+            }
+
+            .nav-students-link {
+                border-left: none;
+                border-top: 1px solid rgba(255,255,255,.1);
+                width: 100%;
+                padding: 8px 0 !important;
+            }
+
+            .search-form-compact {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+
+                .search-form-compact .form-control {
+                    width: 100%;
+                    max-width: none;
+                }
+
+            .login-register-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+            }
+
+                .login-register-nav .nav-item {
+                    width: 100%;
+                }
+
+                .login-register-nav .nav-link {
+                    padding: 8px 0;
+                    border-top: 1px solid rgba(255,255,255,.1);
+                }
+
+            .navbar-nav .nav-link {
+                padding: 8px 0;
+            }
+        }
+
+        /* 超小屏幕调整 - 注意这里用两个@@来转义 */
+        @@media (max-width: 575.98px) {
+            .navbar-brand {
+                font-size: 16px;
+            }
+
+            .search-form-compact .btn {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+
+            .navbar-toggler {
+                padding: 4px 8px;
+                font-size: 14px;
+            }
+        }
+
+        /* 防止导航栏换行 */
+        .navbar-nav {
+            flex-wrap: nowrap;
+        }
+
+        /* 调整右侧内容间距 */
+        .d-flex.align-items-center {
+            flex-wrap: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("我的商店", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <!-- 左侧菜单 -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">@Html.ActionLink("主页", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("关于", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("联系方式", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("分类", "Index", "Categories", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("产品", "Index", "Products", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("校区", "Index", "UniversityCampuses", new { area = "" }, new { @class = "nav-link" })</li>
+
+                    <!-- Students 链接组 -->
+                    <li class="nav-item nav-students-group">
+                        <span class="nav-students-label">学生:</span>
+                        @Html.ActionLink("ViewBag", "IndexWithViewBag", "Students", new { area = "" }, new { @class = "nav-link nav-students-link" })
+                        @Html.ActionLink("ViewModel", "Index", "Students", new { area = "" }, new { @class = "nav-link nav-students-link" })
+                    </li>
+
+                    <!-- 只对 Admin 角色显示 Admin 链接 -->
+                    @if (Request.IsAuthenticated && User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">@Html.ActionLink("管理", "Index", "Admin", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+                </ul>
+
+                <!-- 右侧内容 -->
+                <div class="d-flex align-items-center flex-wrap flex-lg-nowrap">
+                    <!-- 搜索表单 -->
+                    @using (Html.BeginForm("Index", "Products", FormMethod.Get, new { @class = "d-flex search-form-compact" }))
+                    {
+                        <div class="input-group input-group-sm">
+                            @Html.TextBox("Search", null, new
+                            {
+                                @class = "form-control form-control-sm",
+                                @placeholder = "搜索产品",
+                                @style = "min-width: 120px;"
+                            })
+                            <button type="submit" class="btn btn-outline-light btn-sm">搜索</button>
+                        </div>
+                    }
+
+                    <!-- 登录/注册链接 -->
+                    <ul class="navbar-nav login-register-nav mb-2 mb-lg-0">
+                        @if (Request.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link text-light" style="font-size: 14px;">欢迎, @User.Identity.Name!</span>
+                            </li>
+                            <li class="nav-item">
+                                @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "d-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <a href="javascript:document.getElementById('logoutForm').submit()" class="nav-link">注销</a>
+                                }
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">@Html.ActionLink("注册", "Register", "Account", new { area = "" }, new { @class = "nav-link" })</li>
+                            <li class="nav-item">@Html.ActionLink("登录", "Login", "Account", new { area = "" }, new { @class = "nav-link" })</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - 我的 ASP.NET 应用程序</p>
+        </footer>
+    </div>
+
+    <!-- 使用 CDN 引用 -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

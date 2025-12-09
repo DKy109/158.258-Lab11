@@ -1,0 +1,49 @@
+@model IEnumerable<MVC2.Models.UniversityCampus>
+
+@{
+    ViewBag.Title = "University Campuses";
+}
+
+<h2>University Campuses</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            Campus Name
+        </th>
+        <th>
+            Number of Students
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                <!-- 显示学生数量 -->
+                @if (item.Students != null)
+                {
+                    <span>@item.Students.Count students</span>
+                }
+                else
+                {
+                    <span>0 students</span>
+                }
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
+                @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.ID }) |
+                <!-- 添加查看学生的链接 -->
+                @Html.ActionLink("View Students", "Index", "Students", new { campus = item.Name }, null)
+            </td>
+        </tr>
+    }
+</table>
